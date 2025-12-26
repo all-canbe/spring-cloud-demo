@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  nacos:
+    image: nacos/nacos-server:2.2.2
+    container_name: nacos
+    environment:
+      - PREFER_HOST_MODE=hostname
+      - MODE=standalone
+    ports:
+      - "8848:8848"
+    restart: unless-stopped
+
+  sentinel-dashboard:
+    image: sentinel/sentinel-dashboard:1.8.3
+    container_name: sentinel-dashboard
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
